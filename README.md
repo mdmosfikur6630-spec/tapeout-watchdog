@@ -1,5 +1,7 @@
 # TapeOut Watchdog
 
+**Live Website:** https://mdmosfikur6630-spec.github.io/tapeout-watchdog/
+
 **Live DeWEB Site Diff, Container NFT Ownership-Transfer & 100%-On-Chain Purity Monitor** for the [TapeOut](https://tapeout.link/) ecosystem across **BNB Smart Chain**, **X Layer**, and **Base**.
 
 Zero runtime dependencies (Node.js ≥ 18 ESM). Reads directly from on-chain `SiteRegistry`, `DomainBinding`, `ProcessorFactory`, and `ContainerOpener` contracts using verified constants from [`TapeOutProtocol/TapeKit`](https://github.com/TapeOutProtocol/TapeKit).

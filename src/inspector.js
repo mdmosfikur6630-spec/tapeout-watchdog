@@ -1,8 +1,8 @@
-import crypto from 'node:crypto';
 import { IMPL_SLOT, LIMITS, ZERO32 } from './config.js';
 import {
   SEL,
   TOPIC,
+  bytesToHex,
   decodeResult,
   encodeCall,
   extractAddressFromSlot,
@@ -13,8 +13,9 @@ import { parseSiteInput } from './name.js';
 import { createRpcClient } from './rpc.js';
 import { scanSitePurity } from './purity.js';
 
-function sha256Hex(bytes) {
-  return '0x' + crypto.createHash('sha256').update(bytes).digest('hex');
+async function sha256Hex(bytes) {
+  const digest = await globalThis.crypto.subtle.digest('SHA-256', bytes);
+  return bytesToHex(new Uint8Array(digest));
 }
 
 function isTextContent(path, contentType) {
@@ -167,11 +168,11 @@ export async function inspectSite(input, options = {}) {
       skippedReason = `exceeds watchdog cap (${LIMITS.maxFileBytes} bytes)`;
     } else if (size === 0) {
       bytes = new Uint8Array(0);
-      actualSha = sha256Hex(bytes);
+      actualSha = await sha256Hex(bytes);
       verified = declared === ZERO32 || declared === actualSha;
     } else {
       bytes = await readFileBytes(rpc, registry, container, filePath, size, blockTag);
-      actualSha = sha256Hex(bytes);
+      actualSha = await sha256Hex(bytes);
       verified = bytes.length === size && (declared === ZERO32 || actualSha === declared);
       if (isTextContent(filePath, contentType) && size <= LIMITS.maxTextDiffBytes) {
         text = td.decode(bytes);
