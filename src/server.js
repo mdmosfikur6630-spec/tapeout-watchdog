@@ -32,6 +32,13 @@ export function startServer({ host = '127.0.0.1', port = 3000, dataDir } = {}) {
         return;
       }
 
+      if (url.pathname === '/src/shader-bg.js') {
+        const js = fs.readFileSync(path.resolve(__dirname, './shader-bg.js'), 'utf8');
+        res.writeHead(200, { 'content-type': 'application/javascript; charset=utf-8' });
+        res.end(js);
+        return;
+      }
+
       if (url.pathname === '/api/sites') {
         sendJson(res, 200, { sites: store.listTrackedSites() });
         return;
