@@ -1,0 +1,11 @@
+{
+  "description": "Sample TapeOut DeWEB sites listed on tapeout.link across BNB Smart Chain, X Layer, and Base",
+  "sites": [
+    { "name": "4246.0.tape", "label": "TapeKit Official Sample Site" },
+    { "name": "11636.0.tape", "label": "TAPELIQUID" },
+    { "name": "8.888.tape", "label": "8.888 DeWeb Vanity Market" },
+    { "name": "2.894.tape", "label": "2.894 Prediction Market" },
+    { "name": "288.732.tape", "label": "288.732 Authenticator" },
+    { "name": "1.888.tape", "label": "TAPQQ" }
+  ]
+}
